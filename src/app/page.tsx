@@ -123,7 +123,7 @@ export default function Home() {
               <div className="flex flex-wrap gap-4">
                 <Link
                   href="/consulting"
-                  className="hero-cta inline-block border-2 border-white text-white px-8 py-3 font-semibold rounded hover:bg-white hover:text-accent"
+                  className="hero-cta inline-block bg-accent text-white px-8 py-3 font-semibold rounded hover:bg-accent-hover"
                 >
                   View Services
                 </Link>
