@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getFeaturedServices } from "@/data/services";
+import { getServiceBySlug } from "@/data/services";
 import { blogPosts } from "@/data/blogs";
 import Container from "@/components/Container";
 import ServiceCard from "@/components/ServiceCard";
@@ -21,7 +21,7 @@ const aboutItems = [
       </svg>
     ),
     title: "Accessibility Services",
-    text: "With our decades of experience, Accessibility Services can help you navigate the often conflicting requirements of aesthetics and accessibility. We will keep you updated on changes and revisions in building codes at all levels, offering innovative solutions to accessibility for any facility.",
+    text: "With decades of experience, Accessibility Services can help you navigate confusing and often conflicting accessibility requirements—keeping you and your project up to date with ever-evolving codes, standards, and interpretations.",
   },
   {
     icon: (
@@ -30,7 +30,7 @@ const aboutItems = [
       </svg>
     ),
     title: "Accessibility Consulting",
-    text: "We work with you throughout your project, from reviewing architectural plans to site inspections and every step in between. Frequently overlooked aspects of building design, such as the placement of grab bars, doorway widths and ramp slopes, can create insurmountable difficulties for people with disabilities.",
+    text: "From early design through closeout, we support every phase of the design and construction process. Whether reviewing plans, checking submittals, providing technical assistance, or monitoring construction, we help ensure your project or facility complies.",
   },
   {
     icon: (
@@ -52,8 +52,48 @@ const aboutItems = [
   },
 ];
 
+const homeServiceCards = [
+  {
+    slug: "site-assessment",
+    title: "Inspections",
+    summary:
+      "Unsure if your site or building complies with the ADA, FHA, or local accessibility requirements? Contact us today for a comprehensive inspection and detailed compliance report.",
+  },
+  {
+    slug: "code-review",
+    title: "Plan Reviews",
+    summary:
+      "Want to ensure your construction documents meet all applicable local, state, and federal accessibility standards? Contact us for a thorough plan review and in-depth compliance report.",
+  },
+  {
+    slug: "expert-witness",
+    title: "Expert Witness",
+    summary:
+      "Facing an accessibility-related lawsuit or demand letter? Let our experts help you navigate the process while saving time, money, and stress.",
+  },
+  {
+    slug: "design-and-consultation",
+    title: "Training",
+    href: "/training",
+    image: "/images/training.jpg",
+    summary:
+      "Accessibility Services is a widely respected, registered provider of continuing education for the American Institute of Architects (AIA) and the International Code Council (ICC). We offer custom-designed training programs tailored to your needs and conveniently presented at your facility or virtually.",
+  },
+];
+
 export default function Home() {
-  const featuredServices = getFeaturedServices();
+  const homeServices = homeServiceCards.flatMap((card) => {
+    const service = getServiceBySlug(card.slug);
+    if (!service) return [];
+    return [
+      {
+        service: card.image ? { ...service, image: card.image } : service,
+        title: card.title,
+        summary: card.summary,
+        href: "href" in card ? card.href : undefined,
+      },
+    ];
+  });
 
   return (
     <>
@@ -69,23 +109,18 @@ export default function Home() {
         <div className="absolute inset-0 hero-overlay" />
         <div className="absolute inset-0 flex items-center">
           <Container>
-            <div className="max-w-2xl">
+            <div className="max-w-4xl">
               <h1 className="text-3xl md:text-5xl font-bold text-white mb-4">
-                Facing an ADA Compliance Deadline?
+                Have a project or facility that needs an accessibility
+                inspection, plan review, expert witness, or team training?
               </h1>
               <p className="text-white text-base md:text-lg mb-8 leading-relaxed">
-                Accessibility Services is a team of certified accessibility
-                specialists, plan examiners, attorneys, architects, and code
-                enforcement officials who are skilled in applying state and
-                federal accessibility requirements to your project.
+                Our team of certified accessibility specialists, code
+                enforcement officials, architects, plan examiners, and
+                attorneys are ready to help you navigate city, state, and
+                federal accessibility requirements with confidence.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link
-                  href="/contact"
-                  className="hero-cta inline-block bg-accent text-white px-8 py-3 font-semibold rounded hover:bg-accent-hover"
-                >
-                  Consultation or Training
-                </Link>
                 <Link
                   href="/consulting"
                   className="hero-cta inline-block border-2 border-white text-white px-8 py-3 font-semibold rounded hover:bg-white hover:text-accent"
@@ -105,11 +140,14 @@ export default function Home() {
       <section className="bg-white py-12">
         <Container>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featuredServices.map((service) => (
+            {homeServices.map((card) => (
               <ServiceCard
-                key={service.slug}
-                service={service}
+                key={card.title}
+                service={card.service}
                 variant="light"
+                title={card.title}
+                summary={card.summary}
+                href={card.href}
               />
             ))}
           </div>
@@ -222,6 +260,7 @@ export default function Home() {
       <CTASection
         headline="Schedule a Consultation or Training"
         description="Tell us about a project, or ask us to tailor a training for your team. Initial consultations are free."
+        buttonText="Contact Accessibility Services"
       />
     </>
   );

@@ -29,10 +29,10 @@ export default function TeamCard({ member, selected, onSelect }: TeamCardProps) 
         ) : null}
       </div>
       <div className="p-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-gray-700 leading-snug line-clamp-2 min-h-8">
+        <p className="text-xs font-semibold uppercase text-gray-700 leading-snug break-words">
           {member.title}
         </p>
-        <h3 className="text-sm font-bold text-black mt-1">{member.name}</h3>
+        <h3 className="text-sm font-bold text-black mt-1 break-words">{member.name}</h3>
         {member.location && (
           <p className="text-xs text-gray-500 mt-1">{member.location}</p>
         )}

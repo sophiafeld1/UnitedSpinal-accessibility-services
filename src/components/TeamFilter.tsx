@@ -131,9 +131,18 @@ export default function TeamFilter() {
                   </button>
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs font-medium uppercase tracking-wider text-gray-500 mb-3">
+                  <p
+                    className={`text-xs font-medium uppercase tracking-wider text-gray-500 ${
+                      member.location ? "" : "mb-3"
+                    }`}
+                  >
                     {member.title}
                   </p>
+                  {member.location && (
+                    <p className="text-xs text-gray-500 mt-1 mb-3">
+                      {member.location}
+                    </p>
+                  )}
                   <p className="text-gray-800 leading-relaxed">
                     <span className="font-bold text-black">{profileLead(member)}.</span>{" "}
                     {member.bio}

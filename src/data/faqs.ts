@@ -85,7 +85,7 @@ export const faqs: FAQ[] = [
   {
     question: "Who should I contact about paperwork or technical questions?",
     answer:
-      "For registration, state forms, and paperwork, contact Rachael. For Fair Housing, contact Kate. For technical Texas accessibility, plan, or on-site questions, use the contact form on this page to reach Rachael and Kate together.",
+      "Use the contact form and choose what you are reaching out about. Your message is routed based on that topic—Fair Housing questions go to Kate, and other Texas RAS topics go to Rachael and Kate together.",
     serviceSlug: "tx-ras",
   },
   // CASp

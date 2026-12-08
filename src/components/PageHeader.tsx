@@ -4,13 +4,23 @@ interface PageHeaderProps {
   title: string;
   subtitle?: string;
   compact?: boolean;
+  subtitleClassName?: string;
+  titleClassName?: string;
+  className?: string;
 }
 
-export default function PageHeader({ title, subtitle, compact }: PageHeaderProps) {
+export default function PageHeader({
+  title,
+  subtitle,
+  compact,
+  subtitleClassName = "max-w-3xl",
+  titleClassName = "text-3xl md:text-4xl",
+  className,
+}: PageHeaderProps) {
   return (
-    <section className={`bg-accent-light ${compact ? "py-5" : "py-12"}`}>
+    <section className={`bg-accent-light ${className ?? (compact ? "py-5" : "py-12")}`}>
       <Container>
-        <h1 className={`text-3xl md:text-4xl font-bold text-center ${compact ? "mb-2" : "mb-3"}`}>
+        <h1 className={`${titleClassName} font-bold text-center ${compact ? "mb-2" : "mb-3"}`}>
           {title}
         </h1>
         <div
@@ -18,7 +28,7 @@ export default function PageHeader({ title, subtitle, compact }: PageHeaderProps
           aria-hidden="true"
         />
         {subtitle && (
-          <p className="text-gray-600 text-center max-w-3xl mx-auto text-lg">
+          <p className={`text-gray-600 text-center mx-auto text-lg ${subtitleClassName}`}>
             {subtitle}
           </p>
         )}

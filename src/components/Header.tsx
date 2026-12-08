@@ -18,14 +18,14 @@ const navItems = [
 
 const serviceLinks = {
   "Core Services": [
-    { label: "Site Assessment", href: "/services/site-assessment" },
-    { label: "Design & Consultation", href: "/services/design-and-consultation" },
-    { label: "Plan/Code Review", href: "/services/code-review" },
+    { label: "Inspections", href: "/services/site-assessment" },
+    { label: "Plan Reviews", href: "/services/code-review" },
     { label: "Expert Witness", href: "/services/expert-witness" },
+    { label: "Design & Consultation", href: "/services/design-and-consultation" },
   ],
   "State-Specific": [
-    { label: "Texas RAS Services", href: "/services/tx-ras" },
-    { label: "CASp Inspection", href: "/services/casp" },
+    { label: "Texas RAS", href: "/services/tx-ras" },
+    { label: "California CASp", href: "/services/casp" },
   ],
   "Specialized": [
     { label: "Inspection & Certification", href: "/services/inspection" },
@@ -57,7 +57,7 @@ export default function Header() {
       {/* Single dark bar: logo + nav + CTA */}
       <nav className="sticky top-0 z-50 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="flex items-center justify-between gap-6 py-3">
+          <div className="flex items-center justify-between gap-3 xl:gap-6 py-3">
             {/* Logo: icon (clipped) + three-line lockup; top line left-aligned to oval, ACCESSIBILITY narrow/large, SERVICES a touch smaller and right */}
             <Link
               href="/"
@@ -111,7 +111,7 @@ export default function Header() {
                 >
                   <Link
                     href={item.href}
-                    className={`px-3 py-4 text-sm font-medium transition-colors inline-block ${
+                    className={`px-1.5 xl:px-3 py-4 text-[13px] xl:text-sm font-medium whitespace-nowrap transition-colors inline-block ${
                       pathname === item.href ||
                       (item.hasDropdown && pathname.startsWith("/services"))
                         ? "text-accent border-b-2 border-accent"
@@ -177,16 +177,16 @@ export default function Header() {
             </div>
 
             {/* Right side: CTA + Search */}
-            <div className="hidden lg:flex items-center gap-2">
+            <div className="hidden lg:flex items-center gap-1 shrink-0">
               <Link
                 href="/contact"
-                className="bg-accent text-white px-4 py-2 text-sm font-semibold rounded hover:bg-accent-hover transition-colors"
+                className="bg-accent text-white px-2.5 xl:px-4 py-2 text-[13px] xl:text-sm font-semibold whitespace-nowrap rounded hover:bg-accent-hover transition-colors"
               >
-                Consultation or Training
+                Contact Accessibility Services
               </Link>
               <button
                 onClick={() => setSearchOpen(!searchOpen)}
-                className="text-gray-700 p-3 hover:text-accent transition-colors"
+                className="text-gray-700 p-2 xl:p-3 hover:text-accent transition-colors"
                 aria-label="Search"
               >
                 <svg
@@ -348,7 +348,7 @@ export default function Header() {
                   onClick={() => setMobileMenuOpen(false)}
                   className="block text-center bg-accent text-white px-6 py-3 rounded font-semibold hover:bg-accent-hover transition-colors"
                 >
-                  Consultation or Training
+                  Contact Accessibility Services
                 </Link>
               </div>
             </div>

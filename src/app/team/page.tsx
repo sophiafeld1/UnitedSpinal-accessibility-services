@@ -14,10 +14,13 @@ export default function TeamPage() {
     <>
       <PageHeader
         title="Meet the Team"
-        subtitle="Accessibility Services is exclusively devoted to making our built environment accessible to people with disabilities. We assist property owners and designers with federal and state accessibility requirements including ADA, Fair Housing, Section 504, and state/local codes."
+        subtitle="Our team of certified accessibility specialists, code enforcement officials, architects, plan examiners, and attorneys are ready to help you navigate city, state, and federal accessibility requirements with confidence."
+        subtitleClassName="max-w-none"
+        titleClassName="text-2xl md:text-3xl"
+        className="py-6"
       />
 
-      <section className="bg-[#ececec] py-16">
+      <section className="bg-[#ececec] pt-4 pb-16">
         <Container>
           <TeamFilter />
         </Container>

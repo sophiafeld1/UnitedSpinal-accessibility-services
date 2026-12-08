@@ -1,14 +1,24 @@
 "use client";
 
 import Link from "next/link";
+import { teamMembers } from "@/data/team";
+
+function staffLocationList(): string {
+  const states = [
+    ...new Set(teamMembers.map((member) => member.state).filter(Boolean)),
+  ] as string[];
+  states.sort((a, b) => a.localeCompare(b));
+  if (states.length <= 1) return states[0] ?? "";
+  return `${states.slice(0, -1).join(", ")}, and ${states[states.length - 1]}`;
+}
 
 const serviceLinks = [
-  { label: "Site Assessment", href: "/services/site-assessment" },
-  { label: "Design & Consultation", href: "/services/design-and-consultation" },
-  { label: "Plan/Code Review", href: "/services/code-review" },
+  { label: "Inspections", href: "/services/site-assessment" },
+  { label: "Plan Reviews", href: "/services/code-review" },
   { label: "Expert Witness", href: "/services/expert-witness" },
-  { label: "Texas RAS Services", href: "/services/tx-ras" },
-  { label: "CASp Inspection", href: "/services/casp" },
+  { label: "Training", href: "/training" },
+  { label: "Texas RAS", href: "/services/tx-ras" },
+  { label: "California CASp", href: "/services/casp" },
 ];
 
 const companyLinks = [
@@ -100,18 +110,9 @@ export default function Footer() {
                 </p>
               </div>
 
-              {/* Accreditation badges */}
-              <div className="flex flex-wrap gap-2 mt-4">
-                <span className="px-2 py-1 bg-white border border-gray-200 rounded text-xs text-gray-700">
-                  AIA
-                </span>
-                <span className="px-2 py-1 bg-white border border-gray-200 rounded text-xs text-gray-700">
-                  ICC
-                </span>
-                <span className="px-2 py-1 bg-white border border-gray-200 rounded text-xs text-gray-700">
-                  United Spinal
-                </span>
-              </div>
+              <p className="text-sm leading-relaxed mt-4">
+                With staff in {staffLocationList()}
+              </p>
             </div>
           </div>
         </div>
