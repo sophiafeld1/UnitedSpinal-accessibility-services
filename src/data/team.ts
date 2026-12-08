@@ -117,7 +117,7 @@ export const teamMembers: TeamMember[] = [
     title: "Accessibility Compliance Specialist",
     email: "bduncan@accessibility-services.com",
     bio: "Brad is an accessibility compliance specialist based in Augusta, Georgia.",
-    image: "/images/team/brad-duncan-2.jpg",
+    image: "/images/team/brad-duncan-2.png",
     location: "Augusta, GA",
     state: "Georgia",
     credentials: [],
